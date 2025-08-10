@@ -1,0 +1,83 @@
+-- Lib
+
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/script-by/Nx-Crazy-Dev/main/Source')))()
+
+local Window = OrionLib:MakeWindow({Name = "Yowai Hub", HidePremium = false, SaveConfig = true, ConfigFolder = "OrionTest"})
+
+
+-- Global toggle variable
+getgenv().AutoFarm = false
+
+-- AutoFarm logic (runs in background)
+task.spawn(function()
+    while true do
+        if getgenv().AutoFarm then
+            local player = game.Players.LocalPlayer
+            local character = player.Character or player.CharacterAdded:Wait()
+            local rootPart = character:WaitForChild("HumanoidRootPart")
+
+            local mobFolder = workspace:FindFirstChild("Debris") and workspace.Debris:FindFirstChild("Monsters")
+            if not mobFolder then
+                warn("Mob folder not found.")
+                wait(1)
+                continue
+            end
+
+            local closestMob = nil
+            local shortestDistance = math.huge
+
+            for _, mob in pairs(mobFolder:GetChildren()) do
+                if mob:IsA("Model") and mob:FindFirstChild("Humanoid") and mob:FindFirstChild("HumanoidRootPart") then
+                    if mob.Humanoid.Health > 0 then
+                        local distance = (mob.HumanoidRootPart.Position - rootPart.Position).Magnitude
+                        if distance < shortestDistance then
+                            shortestDistance = distance
+                            closestMob = mob
+                        end
+                    end
+                end
+            end
+
+            if closestMob then
+                rootPart.CFrame = CFrame.new(closestMob.HumanoidRootPart.Position + Vector3.new(0, 0, -3))
+                wait(0.4)
+
+                if closestMob:FindFirstChild("Humanoid") then
+                    closestMob.Humanoid:TakeDamage(10)
+                    print("Damaged mob:", closestMob.Name)
+                end
+            end
+        end
+        wait(1)
+    end
+end)
+
+-- OrionLib toggle
+Window:MakeTab({
+	Name = "AutoFarm",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+}):AddToggle({
+	Name = "Toggle AutoFarm",
+	Default = false,
+	Callback = function(Value)
+		getgenv().AutoFarm = Value
+		print("AutoFarm:", Value and "ON" or "OFF")
+	end
+})
+
+local function showNotification(message)
+    for _, player in ipairs(game.Players:GetPlayers()) do
+        game.StarterGui:SetCore("SendNotification", {
+            Title = "Credits",
+            Text = message,
+            Duration = 5
+        })
+    end
+end
+
+local creditsMessage = "Credits to ScripterYowai"
+showNotification(creditsMessage)
+
+-- Init
+OrionLib:Init()
