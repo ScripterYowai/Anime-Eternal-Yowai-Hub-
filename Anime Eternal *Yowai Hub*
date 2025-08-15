@@ -1,9 +1,37 @@
--- Lib
+local currentRunning = nil
 
+-- Lib
 local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/script-by/Nx-Crazy-Dev/main/Source')))()
 
 local Window = OrionLib:MakeWindow({Name = "Yowai Hub", HidePremium = false, SaveConfig = true, ConfigFolder = "OrionTest"})
 
+--AutoFarmTab
+local AutoFarmTab2 = Window:MakeTab({Name = "AutoFarm", Icon = "rbxassetid://4483345998", PremiumOnly = false})
+
+--AutoFarmTab Stars
+local AutoFarmTab3 = 
+Window:MakeTab({Name = "AutoStars", Icon = "rbxassetid://4483345998", PremiumOnly = false})
+
+--Auto RankUp
+AutoFarmTab2:AddToggle({
+	Name = "Auto RankUp",
+	Default = false,
+	Callback = function(Value)
+	autorankup = Value
+	while autorankup do
+		local args = {
+    [1] = {
+        ["Upgrading_Name"] = "Rank",
+        ["Action"] = "_Upgrades",
+        ["Upgrade_Name"] = "Rank_Up"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+     wait()
+	end
+end    
+})
 
 -- Global toggle variable
 getgenv().AutoFarm = false
@@ -54,7 +82,7 @@ end)
 
 -- OrionLib toggle
 Window:MakeTab({
-	Name = "AutoFarm",
+	Name = "AutoFarmMobs",
 	Icon = "rbxassetid://4483345998",
 	PremiumOnly = false
 }):AddToggle({
@@ -66,6 +94,348 @@ Window:MakeTab({
 	end
 })
 
+--Auto OpenStar1
+AutoFarmTab3:AddToggle({
+	Name = "Auto OpenStar1",
+	Default = false,
+	Callback = function(Value)
+	autostar1 = Value
+	while autostar1 do
+		local args = {
+    [1] = {
+        ["Open_Amount"] = 5,
+        ["Action"] = "_Stars",
+        ["Name"] = "Star_1"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+     wait()
+	end
+end    
+})
+
+--Auto OpenStar2
+AutoFarmTab3:AddToggle({
+	Name = "Auto OpenStar2",
+	Default = false,
+	Callback = function(Value)
+	autostar2 = Value
+	while autostar2 do
+		local args = {
+    [1] = {
+        ["Open_Amount"] = 5,
+        ["Action"] = "_Stars",
+        ["Name"] = "Star_2"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+     wait()
+	end
+end    
+})
+
+-- Function For Quest1
+local function Q1()
+    currentRunning = "Q1"
+    task.spawn(function()
+        while currentRunning == "Q1" do
+            local args = {
+    [1] = {
+        ["Id"] = "1",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest2
+local function Q2()
+    currentRunning = "Q2"
+    task.spawn(function()
+        while currentRunning == "Q2" do
+            local args = {
+    [1] = {
+        ["Id"] = "2",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest3
+local function Q3()
+    currentRunning = "Q3"
+    task.spawn(function()
+        while currentRunning == "Q3" do
+            local args = {
+    [1] = {
+        ["Id"] = "3",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest4
+local function Q4()
+    currentRunning = "Q4"
+    task.spawn(function()
+        while currentRunning == "Q4" do
+            local args = {
+    [1] = {
+        ["Id"] = "4",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest5
+local function Q5()
+    currentRunning = "Q5"
+    task.spawn(function()
+        while currentRunning == "Q5" do
+            local args = {
+    [1] = {
+        ["Id"] = "5",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest6
+local function Q6()
+    currentRunning = "Q6"
+    task.spawn(function()
+        while currentRunning == "Q6" do
+            local args = {
+    [1] = {
+        ["Id"] = "6",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest8
+local function Q8()
+    currentRunning = "Q8"
+    task.spawn(function()
+        while currentRunning == "Q8" do
+            local args = {
+    [1] = {
+        ["Id"] = "8",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest9
+local function Q9()
+    currentRunning = "Q9"
+    task.spawn(function()
+        while currentRunning == "Q9" do
+            local args = {
+    [1] = {
+        ["Id"] = "9",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest10
+local function Q10()
+    currentRunning = "Q10"
+    task.spawn(function()
+        while currentRunning == "Q10" do
+            local args = {
+    [1] = {
+        ["Id"] = "10",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest11
+local function Q11()
+    currentRunning = "Q11"
+    task.spawn(function()
+        while currentRunning == "Q11" do
+            local args = {
+    [1] = {
+        ["Id"] = "11",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest12
+local function Q12()
+    currentRunning = "Q12"
+    task.spawn(function()
+        while currentRunning == "Q12" do
+            local args = {
+    [1] = {
+        ["Id"] = "12",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- Function For Quest13
+local function Q13()
+    currentRunning = "Q13"
+    task.spawn(function()
+        while currentRunning == "Q13" do
+            local args = {
+    [1] = {
+        ["Id"] = "13",
+        ["Type"] = "Accept",
+        ["Action"] = "_Quest"
+    }
+}
+
+game:GetService("ReplicatedStorage").Events.To_Server:FireServer(unpack(args))
+            task.wait(1)
+        end
+    end)
+end
+
+-- DropDown For AutoQuest1
+AutoFarmTab2:AddDropdown({
+    Name = "Auto Quest World 1",
+    Default = "None",
+    Options = {"Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Stop"},
+    Callback = function(Value)
+        if Value == "Q1" then
+            currentRunning = nil 
+            task.wait() 
+            Q1()
+            elseif Value == "Q2" then
+            currentRunning = nil
+            task.wait()
+            Q2()
+            elseif Value == "Q3" then
+            currentRunning = nil
+            task.wait()
+            Q3()
+            elseif Value == "Q4" then
+            currentRunning = nil
+            task.wait()
+            Q4()
+            elseif Value == "Q5" then
+            currentRunning = nil
+            task.wait()
+            Q5()
+            elseif Value == "Q6" then
+            currentRunning = nil
+            task.wait()
+            Q6()
+            elseif Value == "Stop" then
+            currentRunning = nil
+            end
+    end
+})
+
+-- DropDown For AutoQuest2
+AutoFarmTab2:AddDropdown({
+    Name = "Auto Quest World 2",
+    Default = "None",
+    Options = {"Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Stop"},
+    Callback = function(Value)
+        if Value == "Q8" then
+            currentRunning = nil 
+            task.wait() 
+            Q8()
+            elseif Value == "Q9" then
+            currentRunning = nil
+            task.wait()
+            Q9()
+            elseif Value == "Q10" then
+            currentRunning = nil
+            task.wait()
+            Q10()
+            elseif Value == "Q11" then
+            currentRunning = nil
+            task.wait()
+            Q11()
+            elseif Value == "Q12" then
+            currentRunning = nil
+            task.wait()
+            Q12()
+            elseif Value == "Q13" then
+            currentRunning = nil
+            task.wait()
+            Q13()
+            elseif Value == "Stop" then
+            currentRunning = nil
+            end
+    end
+})
+--Credits
 local function showNotification(message)
     for _, player in ipairs(game.Players:GetPlayers()) do
         game.StarterGui:SetCore("SendNotification", {
